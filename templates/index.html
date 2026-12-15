@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventSync | Home</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F5EBDD;
+            color: #4A3428;
+        }
+
+        .navbar {
+            padding: 20px 8%;
+        }
+
+        .hero {
+            min-height: 580px;
+            padding: 100px 8%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #E8D3BC, #FFF9F1, #EAD7C2);
+            text-align: center;
+        }
+
+        .hero-tag {
+            background: #E8D3BC;
+            color: #76513B;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            animation: fadeDown 1s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            max-width: 850px;
+            line-height: 1.15;
+            color: #5C3D2E;
+            margin-bottom: 22px;
+            animation: fadeUp 1s ease;
+        }
+
+        .hero h1 span {
+            color: #A87552;
+        }
+
+        .hero p {
+            max-width: 650px;
+            font-size: 18px;
+            line-height: 1.8;
+            color: #80644F;
+            margin-bottom: 32px;
+            animation: fadeUp 1.2s ease;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero .btn {
+            padding: 15px 30px;
+            border-radius: 12px;
+        }
+
+        .secondary-btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border: 2px solid #8B6246;
+            color: #76513B;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .secondary-btn:hover {
+            background: #8B6246;
+            color: white;
+            transform: translateY(-4px);
+        }
+
+        .features {
+            padding: 75px 8%;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .features-intro {
+            color: #80644F;
+            margin-bottom: 40px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: #FFFCF8;
+            padding: 35px 25px;
+            border-radius: 20px;
+            border: 1px solid #E9D8C7;
+            box-shadow: 0 5px 18px rgba(74,52,40,0.07);
+            transition: 0.35s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-9px);
+            box-shadow: 0 14px 28px rgba(74,52,40,0.14);
+        }
+
+        .feature-icon {
+            font-size: 42px;
+            margin-bottom: 18px;
+        }
+
+        .feature-card h3 {
+            color: #76513B;
+            margin-bottom: 13px;
+            font-size: 21px;
+        }
+
+        .feature-card p {
+            color: #80644F;
+            line-height: 1.7;
+        }
+
+        .cta {
+            margin: 20px 8% 70px;
+            padding: 55px 25px;
+            background: linear-gradient(135deg, #76513B, #A87552);
+            border-radius: 25px;
+            text-align: center;
+            color: white;
+        }
+
+        .cta h2 {
+            color: white;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #F5EBDD;
+            margin-bottom: 25px;
+        }
+
+        .cta .btn {
+            background: #FFF9F1;
+            color: #65432F;
+        }
+
+        .cta .btn:hover {
+            background: #E8D3BC;
+        }
+
+        footer {
+            background: #4A3428;
+            color: #FFF9F1;
+            text-align: center;
+            padding: 25px;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 750px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 75px 6%;
+            }
+
+            .features {
+                padding: 55px 6%;
+            }
+
+            .cta {
+                margin: 15px 5% 50px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">EventSync</div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/workshops">Workshops</a>
+            <a href="/add-workshop">Add Workshop</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-tag">☕ CONNECT · LEARN · GROW</div>
+
+        <h1>Make Every Workshop <span>Memorable.</span></h1>
+
+        <p>
+            Discover exciting workshops, connect with passionate people
+            and enjoy a simple, seamless event check-in experience
+            with EventSync.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/workshops" class="btn">Explore Workshops →</a>
+            <a href="/dashboard" class="secondary-btn">View Dashboard</a>
+        </div>
+
+    </section>
+
+    <section class="features">
+
+        <h2>Everything in One Place</h2>
+
+        <p class="features-intro">
+            Simple tools to make your workshop experience better.
+        </p>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Explore Workshops</h3>
+                <p>
+                    Discover interesting workshops and find
+                    opportunities to learn new skills.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>Easy Registration</h3>
+                <p>
+                    Register for your favourite workshops
+                    with a simple and convenient process.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>QR Check-In</h3>
+                <p>
+                    Scan your workshop QR code and mark
+                    your attendance easily.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="cta">
+
+        <h2>Ready to Explore Something New?</h2>
+
+        <p>Your next learning experience starts here.</p>
+
+        <a href="/workshops" class="btn">Get Started →</a>
+
+    </section>
+
+    <footer>
+        <p>© 2026 EventSync. Learn. Connect. Grow.</p>
+    </footer>
+
+</body>
+</html>

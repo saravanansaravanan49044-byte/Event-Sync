@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventSync | Workshops</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .workshop-container {
+            padding: 45px 8%;
+            text-align: center;
+        }
+
+        .add-btn, .register-btn, .qr-btn {
+            display: inline-block;
+            background: #8B6246;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            text-decoration: none;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover, .register-btn:hover, .qr-btn:hover {
+            background: #5C3D2E;
+            transform: translateY(-3px);
+        }
+
+        .workshop-card {
+            background: #FFFCF8;
+            padding: 28px;
+            margin: 22px auto;
+            max-width: 650px;
+            border-radius: 18px;
+            box-shadow: 0 5px 18px rgba(74,52,40,0.09);
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .workshop-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .workshop-card h2 {
+            color: #65432F;
+            margin-bottom: 15px;
+        }
+
+        .workshop-card p {
+            margin: 12px 0;
+            color: #705744;
+        }
+
+        .message {
+            margin: 15px;
+            color: #76513B;
+            font-weight: bold;
+        }
+
+        button:disabled {
+            background: #BCA58F;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">EventSync</div>
+        <div>
+            <a href="/">Home</a>
+            <a href="/workshops">Workshops</a>
+            <a href="/add-workshop">Add Workshop</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <section class="workshop-container">
+
+        <h1>Explore Workshops</h1>
+        <p>Discover and join exciting workshops.</p>
+
+        <a href="/add-workshop" class="add-btn">+ Add New Workshop</a>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        {% if workshops %}
+            {% for workshop in workshops %}
+
+                <div class="workshop-card">
+
+                    <h2>{{ workshop.title }}</h2>
+
+                    <p><strong>Description:</strong> {{ workshop.description }}</p>
+                    <p><strong>Date:</strong> {{ workshop.date }}</p>
+                    <p><strong>Venue:</strong> {{ workshop.venue }}</p>
+                    <p><strong>Capacity:</strong> {{ workshop.capacity }}</p>
+
+                    <p>
+                        <strong>Registered Participants:</strong>
+                        {{ workshop.registered_count }} / {{ workshop.capacity }}
+                    </p>
+
+                    {% if workshop.registered_count < workshop.capacity %}
+                        <form action="{{ url_for('register', workshop_id=workshop.id) }}" method="POST">
+                            <button type="submit" class="register-btn">Register Now</button>
+                        </form>
+                    {% else %}
+                        <button class="register-btn" disabled>Workshop Full</button>
+                    {% endif %}
+
+                    <a href="{{ url_for('generate_qr', workshop_id=workshop.id) }}"
+                       class="qr-btn">
+                        Generate QR Code
+                    </a>
+
+                </div>
+
+            {% endfor %}
+        {% else %}
+            <p>No workshops added yet.</p>
+        {% endif %}
+
+    </section>
+
+</body>
+</html>

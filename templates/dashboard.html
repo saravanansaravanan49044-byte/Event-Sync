@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventSync | Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F5EBDD;
+            color: #4A3428;
+            font-family: 'Poppins', Arial, sans-serif;
+        }
+
+        .navbar a.active {
+            color: #A87552;
+            border-bottom: 2px solid #A87552;
+            padding-bottom: 6px;
+        }
+
+        .dashboard-container {
+            padding: 45px 8%;
+            min-height: 85vh;
+        }
+
+        .dashboard-heading {
+            margin-bottom: 35px;
+        }
+
+        .dashboard-heading h1 {
+            font-size: 36px;
+            color: #65432F;
+            margin-bottom: 10px;
+        }
+
+        .dashboard-heading p {
+            color: #80644F;
+            font-size: 16px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 45px;
+        }
+
+        .stat-card {
+            padding: 28px;
+            border-radius: 20px;
+            background: #FFFCF8;
+            box-shadow: 0 5px 18px rgba(74,52,40,0.08);
+            transition: 0.3s ease;
+            border: 1px solid #E9D8C7;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 25px rgba(74,52,40,0.15);
+        }
+
+        .stat-card p {
+            color: #80644F;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 36px;
+            color: #8B6246;
+        }
+
+        .section-title {
+            font-size: 26px;
+            color: #65432F;
+            margin-bottom: 22px;
+        }
+
+        .report-card {
+            background: #FFFCF8;
+            padding: 28px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            border: 1px solid #E9D8C7;
+            box-shadow: 0 5px 18px rgba(74,52,40,0.07);
+            transition: 0.3s ease;
+        }
+
+        .report-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(74,52,40,0.12);
+        }
+
+        .report-card h2 {
+            color: #76513B;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .workshop-info {
+            color: #705744;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        .attendance-count {
+            display: inline-block;
+            background: #EFE0D0;
+            color: #65432F;
+            padding: 9px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        th {
+            background: #E8D3BC;
+            color: #4A3428;
+            padding: 15px;
+            text-align: left;
+        }
+
+        td {
+            padding: 14px 15px;
+            border-bottom: 1px solid #E9D8C7;
+            color: #705744;
+        }
+
+        tr:hover td {
+            background: #FBF3EA;
+        }
+
+        .empty-message {
+            background: #F5EBDD;
+            padding: 18px;
+            border-radius: 12px;
+            color: #80644F;
+            text-align: center;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            background: #8B6246;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #5C3D2E;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 750px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-heading h1 {
+                font-size: 28px;
+            }
+
+            .dashboard-container {
+                padding: 30px 5%;
+            }
+
+            .report-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">EventSync</div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/workshops">Workshops</a>
+            <a href="/add-workshop">Add Workshop</a>
+            <a href="/dashboard" class="active">Dashboard</a>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-heading">
+            <h1>Welcome to Your Dashboard ☕</h1>
+            <p>Track your workshops, registrations and participant attendance.</p>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Workshops</p>
+                <h2>{{ total_workshops }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Registrations</p>
+                <h2>{{ total_participants }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Attendance</p>
+                <h2>{{ total_attendance }}</h2>
+            </div>
+
+        </section>
+
+        <section>
+            <h2 class="section-title">Workshop Attendance Reports</h2>
+
+            {% if workshops %}
+
+                {% for workshop in workshops %}
+
+                    <div class="report-card">
+
+                        <h2>{{ workshop.title }}</h2>
+
+                        <div class="workshop-info">
+                            <p><strong>Date:</strong> {{ workshop.date }}</p>
+                            <p><strong>Venue:</strong> {{ workshop.venue }}</p>
+                            <p><strong>Capacity:</strong> {{ workshop.capacity }}</p>
+                            <p><strong>Registered:</strong> {{ workshop.registered_count }}</p>
+                        </div>
+
+                        <div class="attendance-count">
+                            Attendance: {{ attendance_counts.get(workshop.id, 0) }}
+                        </div>
+
+                        {% set participants = attendance_records.get(workshop.id, []) %}
+
+                        {% if participants %}
+
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Participant Name</th>
+                                            <th>Email Address</th>
+                                            <th>Check-in Time</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        {% for participant in participants %}
+                                            <tr>
+                                                <td>{{ participant.participant_name }}</td>
+                                                <td>{{ participant.email }}</td>
+                                                <td>
+                                                    {{ participant.check_in_time.strftime('%d %b %Y, %I:%M %p') if participant.check_in_time else 'N/A' }}
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        {% else %}
+
+                            <p class="empty-message">
+                                No participants have checked in yet.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty-message">No workshops available. Add your first workshop!</p>
+
+            {% endif %}
+
+        </section>
+
+        <a href="/workshops" class="back-btn">Explore Workshops</a>
+
+    </main>
+
+</body>
+</html>

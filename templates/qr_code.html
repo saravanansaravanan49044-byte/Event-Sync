@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventSync | QR Check-in</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .qr-container {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .qr-card {
+            background: white;
+            max-width: 450px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .qr-card img {
+            width: 220px;
+            margin: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">EventSync</div>
+        <div>
+            <a href="/">Home</a>
+            <a href="/workshops">Workshops</a>
+        </div>
+    </nav>
+
+    <section class="qr-container">
+        <h1>Your QR Code</h1>
+        <p>Show this QR code at the workshop entrance.</p>
+
+        <div class="qr-card">
+            <h2>{{ workshop.title }}</h2>
+
+            <img src="{{ url_for('static', filename='qr_codes/' + qr_filename) }}"
+                 alt="Workshop QR Code">
+
+            <p><strong>Workshop:</strong> {{ workshop.title }}</p>
+            <p><strong>Venue:</strong> {{ workshop.venue }}</p>
+            <p><strong>Date:</strong> {{ workshop.date }}</p>
+        </div>
+    </section>
+
+</body>
+</html>

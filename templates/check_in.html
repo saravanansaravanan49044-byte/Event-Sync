@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EventSync | Attendance Check-in</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F5EBDD;
+            color: #4A3428;
+        }
+
+        .checkin-container {
+            text-align: center;
+            padding: 55px 6%;
+            min-height: 85vh;
+        }
+
+        .page-tag {
+            display: inline-block;
+            background: #E8D3BC;
+            color: #76513B;
+            padding: 9px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .checkin-container > h1 {
+            font-size: 36px;
+            color: #65432F;
+            margin-bottom: 12px;
+        }
+
+        .intro {
+            color: #80644F;
+            margin-bottom: 30px;
+        }
+
+        .checkin-card {
+            background: #FFFCF8;
+            max-width: 480px;
+            margin: 25px auto 45px;
+            padding: 35px;
+            border-radius: 22px;
+            border: 1px solid #E9D8C7;
+            box-shadow: 0 6px 22px rgba(74,52,40,0.09);
+            transition: 0.3s ease;
+        }
+
+        .checkin-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 13px 28px rgba(74,52,40,0.14);
+        }
+
+        .card-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .checkin-card h2 {
+            color: #76513B;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .workshop-details {
+            color: #80644F;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        .checkin-card input {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid #D7BFA8;
+            border-radius: 10px;
+            background: #FFF9F1;
+            color: #4A3428;
+            font-size: 15px;
+        }
+
+        .checkin-card input:focus {
+            outline: none;
+            border-color: #A87552;
+            box-shadow: 0 0 0 3px rgba(168,117,82,0.15);
+        }
+
+        .checkin-card button {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+
+        .message {
+            background: #EFE0D0;
+            color: #65432F;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 9px;
+            font-weight: bold;
+        }
+
+        .attendance-section {
+            max-width: 950px;
+            margin: 55px auto 20px;
+        }
+
+        .attendance-section h2 {
+            font-size: 28px;
+            color: #65432F;
+            margin-bottom: 25px;
+        }
+
+        .attendance-table-wrapper {
+            background: #FFFCF8;
+            border-radius: 18px;
+            padding: 15px;
+            box-shadow: 0 5px 18px rgba(74,52,40,0.08);
+            overflow-x: auto;
+            border: 1px solid #E9D8C7;
+        }
+
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 600px;
+        }
+
+        .attendance-table th {
+            background: #E8D3BC;
+            color: #4A3428;
+            padding: 16px;
+        }
+
+        .attendance-table td {
+            padding: 15px;
+            color: #705744;
+            border-bottom: 1px solid #E9D8C7;
+        }
+
+        .attendance-table tr:hover td {
+            background: #FBF3EA;
+        }
+
+        .empty-message {
+            background: #FFFCF8;
+            color: #80644F;
+            padding: 22px;
+            border-radius: 14px;
+            border: 1px solid #E9D8C7;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #76513B;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #A87552;
+        }
+
+        @media (max-width: 600px) {
+            .checkin-container {
+                padding: 35px 5%;
+            }
+
+            .checkin-container > h1 {
+                font-size: 28px;
+            }
+
+            .checkin-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">EventSync</div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/workshops">Workshops</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <section class="checkin-container">
+
+        <div class="page-tag">☕ EVENTSYNC CHECK-IN</div>
+
+        <h1>Workshop Check-in</h1>
+
+        <p class="intro">
+            Welcome! Complete your details to mark your attendance.
+        </p>
+
+        <div class="checkin-card">
+
+            <div class="card-icon">📋</div>
+
+            <h2>{{ workshop.title }}</h2>
+
+            <div class="workshop-details">
+                <p>📅 {{ workshop.date }}</p>
+                <p>📍 {{ workshop.venue }}</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <p class="message">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <input
+                    type="text"
+                    name="participant_name"
+                    placeholder="Enter Your Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter Your Email"
+                    required
+                >
+
+                <button type="submit" class="btn">
+                    ✓ Mark Attendance
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="attendance-section">
+
+            <h2>Attendance Records</h2>
+
+            {% if records %}
+
+                <div class="attendance-table-wrapper">
+
+                    <table class="attendance-table">
+
+                        <thead>
+                            <tr>
+                                <th>Participant Name</th>
+                                <th>Email Address</th>
+                                <th>Check-in Time</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for record in records %}
+
+                                <tr>
+                                    <td>{{ record.participant_name }}</td>
+                                    <td>{{ record.email }}</td>
+                                    <td>
+                                        {{ record.check_in_time.strftime('%d %b %Y, %I:%M %p') if record.check_in_time else 'N/A' }}
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p class="empty-message">
+                    No attendance records yet. Be the first to check in!
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <a href="/workshops" class="back-link">
+            ← Back to Workshops
+        </a>
+
+    </section>
+
+</body>
+</html>

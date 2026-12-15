@@ -1,0 +1,132 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background: #F5EBDD;
+    color: #4A3428;
+}
+
+/* Navigation */
+.navbar {
+    background: #FFF9F1;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(74, 52, 40, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #76513B;
+    letter-spacing: 1px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #604735;
+    margin-left: 25px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #B27B52;
+}
+
+/* Hero Section */
+.hero {
+    padding: 110px 8%;
+    text-align: center;
+    background: linear-gradient(135deg, #E8D3BC, #FFF9F1);
+}
+
+.hero h1 {
+    font-size: 48px;
+    color: #65432F;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #80644F;
+    margin-bottom: 30px;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: #8B6246;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    background: #5C3D2E;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(74, 52, 40, 0.2);
+}
+
+/* Inputs */
+input, textarea {
+    font-family: Arial, sans-serif;
+    padding: 13px;
+    border: 1px solid #D7BFA8;
+    border-radius: 9px;
+    background: #FFFCF8;
+    color: #4A3428;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: #A87552;
+    box-shadow: 0 0 0 3px rgba(168, 117, 82, 0.15);
+}
+
+/* Cards */
+.workshop-card,
+.stat-card,
+.report-card,
+.qr-card,
+.checkin-card {
+    background: #FFFCF8;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(74, 52, 40, 0.08);
+    transition: 0.3s ease;
+}
+
+.workshop-card:hover,
+.stat-card:hover,
+.report-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(74, 52, 40, 0.13);
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: #65432F;
+}
+
+/* Footer */
+footer {
+    background: #4A3428;
+    color: #FFF9F1;
+    text-align: center;
+    padding: 25px;
+}

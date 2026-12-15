@@ -1,0 +1,214 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EventSync | Add Workshop</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F5EBDD;
+            color: #4A3428;
+        }
+
+        .add-container {
+            min-height: 85vh;
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        .page-tag {
+            display: inline-block;
+            background: #E8D3BC;
+            color: #76513B;
+            padding: 9px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .add-container h1 {
+            color: #65432F;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .intro {
+            color: #80644F;
+            margin-bottom: 30px;
+        }
+
+        .workshop-form {
+            background: #FFFCF8;
+            max-width: 550px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 22px;
+            border: 1px solid #E9D8C7;
+            box-shadow: 0 7px 25px rgba(74,52,40,0.09);
+            transition: 0.3s ease;
+            text-align: left;
+        }
+
+        .workshop-form:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 13px 30px rgba(74,52,40,0.14);
+        }
+
+        .form-icon {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .workshop-form h2 {
+            text-align: center;
+            color: #76513B;
+            margin-bottom: 25px;
+        }
+
+        .workshop-form label {
+            display: block;
+            color: #65432F;
+            font-weight: bold;
+            margin: 16px 0 8px;
+        }
+
+        .workshop-form input,
+        .workshop-form textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #D7BFA8;
+            border-radius: 10px;
+            background: #FFF9F1;
+            color: #4A3428;
+            font-size: 15px;
+            font-family: inherit;
+            transition: 0.3s ease;
+        }
+
+        .workshop-form textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .workshop-form input:focus,
+        .workshop-form textarea:focus {
+            outline: none;
+            border-color: #A87552;
+            box-shadow: 0 0 0 3px rgba(168,117,82,0.15);
+        }
+
+        .workshop-form button {
+            width: 100%;
+            margin-top: 25px;
+            border: none;
+            cursor: pointer;
+            padding: 14px;
+            border-radius: 10px;
+            background: #8B6246;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s ease;
+        }
+
+        .workshop-form button:hover {
+            background: #5C3D2E;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 25px;
+            color: #76513B;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #A87552;
+        }
+
+        @media(max-width: 600px) {
+            .add-container h1 {
+                font-size: 28px;
+            }
+
+            .workshop-form {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">EventSync</div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/workshops">Workshops</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <section class="add-container">
+
+        <div class="page-tag">☕ EVENTSYNC WORKSHOP</div>
+
+        <h1>Create a New Workshop</h1>
+
+        <p class="intro">
+            Bring people together. Create something memorable.
+        </p>
+
+        <form action="/add-workshop" method="POST" class="workshop-form">
+
+            <div class="form-icon">📝</div>
+
+            <h2>Workshop Details</h2>
+
+            <label>Workshop Title</label>
+            <input type="text" name="title"
+                   placeholder="Enter workshop title" required>
+
+            <label>Description</label>
+            <textarea name="description"
+                      placeholder="Tell us about your workshop..."></textarea>
+
+            <label>Workshop Date</label>
+            <input type="date" name="date" required>
+
+            <label>Workshop Venue</label>
+            <input type="text" name="venue"
+                   placeholder="Enter workshop venue" required>
+
+            <label>Maximum Participants</label>
+            <input type="number" name="capacity"
+                   placeholder="Enter participant capacity"
+                   min="1" required>
+
+            <button type="submit">＋ Create Workshop</button>
+
+        </form>
+
+        <a href="/workshops" class="back-link">
+            ← Back to Workshops
+        </a>
+
+    </section>
+
+</body>
+</html>
